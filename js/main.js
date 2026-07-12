@@ -55,19 +55,52 @@
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // Enrollment form (demo handler)
+  // Admission enquiry validation and confirmation
   var form = document.getElementById("enrollForm");
   var note = document.getElementById("formNote");
+  var phone = document.getElementById("phone");
+  var message = document.getElementById("msg");
+
+  function validatePhone() {
+    if (!phone) return;
+    var digitCount = phone.value.replace(/\D/g, "").length;
+    var valid = !phone.value || (digitCount >= 10 && digitCount <= 15);
+    phone.setCustomValidity(valid ? "" : "Enter a phone number containing 10 to 15 digits.");
+  }
+
+  function validateMessage() {
+    if (!message) return;
+    var valid = !message.value || message.value.trim().length >= 10;
+    message.setCustomValidity(valid ? "" : "Please enter at least 10 characters.");
+  }
+
   if (form) {
+    if (phone) phone.addEventListener("input", validatePhone);
+    if (message) message.addEventListener("input", validateMessage);
+
+    form.addEventListener("input", function () {
+      if (note) note.hidden = true;
+    });
+
+    form.addEventListener("reset", function () {
+      if (phone) phone.setCustomValidity("");
+      if (message) message.setCustomValidity("");
+      if (note) note.hidden = true;
+    });
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      validatePhone();
+      validateMessage();
       if (!form.checkValidity()) {
         form.reportValidity();
         return;
       }
-      if (note) note.hidden = false;
       form.reset();
-      setTimeout(function () { if (note) note.hidden = true; }, 6000);
+      if (note) {
+        note.hidden = false;
+        note.focus();
+      }
     });
   }
 })();
