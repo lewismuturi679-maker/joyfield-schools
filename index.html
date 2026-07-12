@@ -442,14 +442,14 @@
       </div>
     </section>
 
-    <!-- CTA / Contact -->
-    <section class="section cta" id="contact">
+    <!-- Admission enquiry / Contact -->
+    <section class="section cta" id="contact" aria-labelledby="enquiryTitle">
       <div class="container">
         <div class="cta__inner reveal">
           <div class="cta__text">
-            <span class="eyebrow eyebrow--light">Contact Us</span>
-            <h2>Enroll today and give your child a bright future</h2>
-            <p>Joyfield Schools — Your Partner in Academic Excellence. Admissions open for Kindergarten to Grade 10.</p>
+            <span class="eyebrow eyebrow--light">Admission Enquiry</span>
+            <h2 id="enquiryTitle">Interested in joining our school?</h2>
+            <p>Complete the form, and our admissions team will contact you with information about admissions, fees, available vacancies, school tours, and the application process.</p>
             <div class="contact__cards">
               <div class="contact__card">
                 <svg class="ic" viewBox="0 0 24 24"><path d="M6.6 10.8a15.3 15.3 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .58 3.6 1 1 0 0 1-.24 1z"/></svg>
@@ -470,32 +470,140 @@
             </div>
           </div>
           <form class="cta__form" id="enrollForm" novalidate>
-            <h3>Admissions Enquiry</h3>
-            <div class="field">
-              <label for="pname">Parent / Guardian Name</label>
-              <input id="pname" name="pname" type="text" required placeholder="Your full name" />
+            <div class="form__heading">
+              <h3>Admission Enquiry</h3>
+              <p>Fields marked <span aria-hidden="true">*</span> are required.</p>
             </div>
-            <div class="field">
-              <label for="phone">Phone Number</label>
-              <input id="phone" name="phone" type="tel" required placeholder="+254 7xx xxx xxx" />
+
+            <fieldset>
+              <legend>Parent / Guardian Information</legend>
+              <div class="form__grid">
+                <div class="field">
+                  <label for="parentName">Parent / Guardian Full Name <span aria-hidden="true">*</span></label>
+                  <input id="parentName" name="parentName" type="text" autocomplete="name" required placeholder="Your full name" />
+                </div>
+                <div class="field">
+                  <label for="relationship">Relationship to Student <span aria-hidden="true">*</span></label>
+                  <select id="relationship" name="relationship" required>
+                    <option value="" disabled selected>Select relationship</option>
+                    <option>Mother</option>
+                    <option>Father</option>
+                    <option>Guardian</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="phone">Phone Number <span aria-hidden="true">*</span></label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+254 7xx xxx xxx" aria-describedby="phoneHelp" />
+                  <small class="field__help" id="phoneHelp">Enter 10–15 digits; spaces and + are allowed.</small>
+                </div>
+                <div class="field">
+                  <label for="email">Email Address <span class="optional">Optional</span></label>
+                  <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" />
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Student Information</legend>
+              <div class="form__grid">
+                <div class="field">
+                  <label for="studentName">Student Full Name <span aria-hidden="true">*</span></label>
+                  <input id="studentName" name="studentName" type="text" required placeholder="Student's full name" />
+                </div>
+                <div class="field">
+                  <label for="gender">Gender <span class="optional">Optional</span></label>
+                  <select id="gender" name="gender">
+                    <option value="" selected>Select gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Prefer not to say</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="dateOfBirth">Date of Birth <span class="optional">Optional</span></label>
+                  <input id="dateOfBirth" name="dateOfBirth" type="date" />
+                </div>
+                <div class="field">
+                  <label for="currentSchool">Current School <span class="optional">Optional</span></label>
+                  <input id="currentSchool" name="currentSchool" type="text" placeholder="Current school name" />
+                </div>
+                <div class="field">
+                  <label for="currentGrade">Current Grade / Class <span class="optional">Optional</span></label>
+                  <input id="currentGrade" name="currentGrade" type="text" placeholder="e.g. Grade 4" />
+                </div>
+                <div class="field">
+                  <label for="grade">Grade / Class Applying For <span aria-hidden="true">*</span></label>
+                  <select id="grade" name="grade" required>
+                    <option value="" disabled selected>Select a grade</option>
+                    <option>Play Group</option>
+                    <option>PP1</option>
+                    <option>PP2</option>
+                    <option>Grade 1</option>
+                    <option>Grade 2</option>
+                    <option>Grade 3</option>
+                    <option>Grade 4</option>
+                    <option>Grade 5</option>
+                    <option>Grade 6</option>
+                    <option>Grade 7</option>
+                    <option>Grade 8</option>
+                    <option>Grade 9</option>
+                    <option>Grade 10</option>
+                  </select>
+                </div>
+                <div class="field field--full">
+                  <label for="term">Preferred Admission Term <span aria-hidden="true">*</span></label>
+                  <select id="term" name="term" required>
+                    <option value="" disabled selected>Select a term</option>
+                    <option>January 2027</option>
+                    <option>May 2027</option>
+                    <option>September 2027</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Enquiry Details</legend>
+              <div class="form__grid">
+                <div class="field field--full">
+                  <label for="referral">How did you hear about our school? <span class="optional">Optional</span></label>
+                  <select id="referral" name="referral">
+                    <option value="" selected>Select an option</option>
+                    <option>School Website</option>
+                    <option>Facebook</option>
+                    <option>Instagram</option>
+                    <option>Google Search</option>
+                    <option>Friend / Family</option>
+                    <option>Newspaper</option>
+                    <option>Radio</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="field field--full">
+                  <label for="msg">Message / Questions <span aria-hidden="true">*</span></label>
+                  <textarea id="msg" name="message" rows="5" minlength="10" required placeholder="Ask about admissions, fees, curriculum, transport, boarding, school tours, or anything else."></textarea>
+                  <small class="field__help">Please enter at least 10 characters.</small>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Consent</legend>
+              <div class="consent__group">
+                <label class="check"><input type="checkbox" name="informationAccurate" required /> <span>I confirm that the information provided is accurate. <strong aria-hidden="true">*</strong></span></label>
+                <label class="check"><input type="checkbox" name="contactConsent" required /> <span>I agree to be contacted by the school's admissions office regarding this enquiry. <strong aria-hidden="true">*</strong></span></label>
+              </div>
+            </fieldset>
+
+            <div class="form__actions">
+              <button type="submit" class="btn btn--primary">Submit Enquiry</button>
+              <button type="reset" class="btn btn--outline">Reset Form</button>
             </div>
-            <div class="field">
-              <label for="grade">Grade of Interest</label>
-              <select id="grade" name="grade" required>
-                <option value="" disabled selected>Select a grade</option>
-                <option>Kindergarten</option>
-                <option>Grade 1 – Grade 3</option>
-                <option>Grade 4 – Grade 6</option>
-                <option>Grade 7 – Grade 8</option>
-                <option>Grade 9 – Grade 10</option>
-              </select>
+            <div class="form__note" id="formNote" role="status" tabindex="-1" hidden>
+              <strong>Thank you!</strong>
+              <span>Your admission enquiry has been submitted successfully. Our admissions team will contact you as soon as possible using the phone number or email address you provided.</span>
             </div>
-            <div class="field">
-              <label for="msg">Message</label>
-              <textarea id="msg" name="msg" rows="3" placeholder="Tell us about your child"></textarea>
-            </div>
-            <button type="submit" class="btn btn--primary btn--block">Send Enquiry</button>
-            <p class="form__note" id="formNote" hidden>Thank you! We'll get back to you shortly.</p>
           </form>
         </div>
       </div>
