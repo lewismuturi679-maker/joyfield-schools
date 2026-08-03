@@ -170,6 +170,14 @@ h1, h2, h3, h4 { font-family: var(--font-head); color: var(--ink-900); line-heig
 }
 .card h3 { font-size: 1.2rem; margin-bottom: .45rem; }
 .card p { color: var(--ink-500); font-size: .97rem; }
+.learning-photo {
+  margin-top: 2rem; overflow: hidden; background: var(--paper); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow-md);
+}
+.learning-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.learning-photo figcaption { display: flex; justify-content: space-between; gap: 1rem; padding: 1.2rem 1.4rem; }
+.learning-photo figcaption strong { color: var(--brand-700); font-family: var(--font-head); font-size: 1.1rem; }
+.learning-photo figcaption span { max-width: 650px; color: var(--ink-500); }
 
 /* ===== Leadership ===== */
 .leader { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.7rem; text-align: center; box-shadow: var(--shadow-sm); transition: transform .25s, box-shadow .25s; }
@@ -414,6 +422,7 @@ blockquote cite { font-style: normal; font-weight: 700; color: var(--brand-700);
   .hero { padding: 64px 0 100px; }
   .hero__stats { grid-template-columns: repeat(2, 1fr); }
   .cards, .cards--4, .why__grid, .fleet { grid-template-columns: 1fr; }
+  .learning-photo figcaption { flex-direction: column; }
   .fees__table { font-size: .9rem; }
   .fees__table thead th, .fees__table tbody td { padding: .7rem .9rem; }
   .why__grid { grid-template-columns: 1fr 1fr; }
